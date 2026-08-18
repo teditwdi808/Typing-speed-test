@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Speed Test — Measure Your WPM</title>
+    <meta name="description" content="Test your typing speed in WPM, accuracy and errors. English and Albanian, light and dark mode." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">⌨</span>
+        <span class="brand-name">Typing Speed Test</span>
+      </div>
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Language">
+          <button class="seg-btn is-active" data-lang="en" type="button">EN</button>
+          <button class="seg-btn" data-lang="sq" type="button">SQ</button>
+        </div>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Home -->
+      <section id="home" class="card hero">
+        <h1 data-i18n="title">Typing Speed Test</h1>
+        <p class="lead" data-i18n="subtitle">
+          Measure your typing speed in words per minute, track accuracy and count mistakes.
+        </p>
+        <button id="startBtn" class="btn btn-primary" type="button" data-i18n="start">Start Test</button>
+        <ul class="facts">
+          <li><strong>WPM</strong><span data-i18n="factSpeed">Speed</span></li>
+          <li><strong>%</strong><span data-i18n="factAccuracy">Accuracy</span></li>
+          <li><strong>⏱</strong><span data-i18n="factTime">Time</span></li>
+        </ul>
+      </section>
+
+      <!-- Test -->
+      <section id="test" class="card hidden">
+        <div class="stats">
+          <div class="stat"><span class="stat-label" data-i18n="time">Time</span><span id="liveTime" class="stat-value">0s</span></div>
+          <div class="stat"><span class="stat-label" data-i18n="wpm">WPM</span><span id="liveWpm" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label" data-i18n="accuracy">Accuracy</span><span id="liveAcc" class="stat-value">100%</span></div>
+          <div class="stat"><span class="stat-label" data-i18n="errors">Errors</span><span id="liveErr" class="stat-value">0</span></div>
+        </div>
+        <p id="sample" class="sample"></p>
+        <textarea id="input" class="input" rows="4" spellcheck="false" autocomplete="off"></textarea>
+        <div class="row">
+          <button id="restartBtn" class="btn btn-ghost" type="button" data-i18n="restart">Restart</button>
+          <button id="finishBtn" class="btn btn-primary" type="button" data-i18n="finish">Finish</button>
+        </div>
+      </section>
+
+      <!-- Result -->
+      <section id="result" class="card hidden">
+        <h2 data-i18n="resultTitle">Your result</h2>
+        <div class="result-grid">
+          <div class="result-box"><span data-i18n="wpm">WPM</span><strong id="rWpm">0</strong></div>
+          <div class="result-box"><span data-i18n="accuracy">Accuracy</span><strong id="rAcc">0%</strong></div>
+          <div class="result-box"><span data-i18n="errors">Errors</span><strong id="rErr">0</strong></div>
+          <div class="result-box"><span data-i18n="time">Time</span><strong id="rTime">0s</strong></div>
+        </div>
+        <p class="best"><span data-i18n="best">Best WPM</span>: <strong id="rBest">0</strong></p>
+        <button id="againBtn" class="btn btn-primary" type="button" data-i18n="again">Try Again</button>
+      </section>
+    </main>
+
+    <footer class="foot"><span data-i18n="foot">Saved locally in your browser.</span></footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
